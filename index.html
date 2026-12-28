@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pie Road Trip • 50 States, 50 Pies with Ayan Arora</title>
+<meta name="description" content="Join Ayan Arora on a baking trip through all 50 states. Find a pie on the map, save your favorites and bake along with step-by-step recipes.">
+<meta name="theme-color" content="#fff6df">
+<link rel="icon" href="pie.svg">
+<link rel="preload" href="fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="videos.js"></script>
+<script defer src="map.js"></script>
+<script defer src="recipes.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M20.8 4.9c-2.5-2.4-6.5-1.8-8.8 1C9.7 3.1 5.7 2.5 3.2 4.9c-2.3 2.3-2.1 6.2.2 8.7L12 21l8.6-7.4c2.3-2.5 2.5-6.4.2-8.7Z"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 6h3c5 0 9 12 14 12h3m-4-4 4 4-4 4M2 18h3q2 0 4-3m6-6q2-3 4-3h3m-4-4 4 4-4 4"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></symbol>
+<symbol id="filter" viewBox="0 0 24 24"><path d="M2 6h4m5 0h11M2 18h11m5 0h4"/><circle cx="8.5" cy="6" r="2.5"/><circle cx="15.5" cy="18" r="2.5"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3Zm7-3v17m6-14v17"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="print" viewBox="0 0 24 24"><path d="M6 8V2h12v6M6 17H2V8h20v9h-4M6 13h12v9H6Zm12-2h.1"/></symbol>
+<symbol id="rays" viewBox="0 0 44 47"><path d="M6 23Q8 -3 14 1Q20 3 9 24ZM14 28Q35 4 39 11Q43 16 16 31ZM18 37Q45 32 43 40Q42 45 18 40Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="star" viewBox="0 0 40 40"><path d="M20 2C17 15 16 17 2 20Q17 22 20 38Q22 23 38 20Q22 18 20 2Z" fill="#ffbd28" stroke="#402516"/></symbol>
+</defs></svg>
+<header><div class="wrap header">
+<a href="#home" class="brand"><img src="pie.svg" alt="">Pie Road Trip</a>
+<nav id="nav" aria-label="Main"><a href="#home">Home</a><a href="#pies">All Pies</a><a href="#map">Pie Map</a><a href="#about">About</a></nav>
+<a class="saved pill" href="#saved"><svg><use href="#heart"/></svg><span>Saved<span class="long"> Pies</span></span><b hidden id="count"></b></a>
+<button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+</div></header>
+<main>
+<section class="hero"><div class="wrap intro">
+<div class="copy">
+<h1>50 States.<br><span>50 Pies.<svg aria-hidden="true"><use href="#rays"/></svg></span></h1>
+<p>Join <strong>Ayan Arora</strong> as he bakes his way across America, one state pie at a time.</p>
+<div class="actions"><a class="pill primary" href="#pies">Explore pies <svg><use href="#down"/></svg></a><button id="surprise" class="pill"><svg><use href="#shuffle"/></svg>Surprise me</button></div>
+</div>
+<div class="art">
+<img src="roadtrip.webp" width="1536" height="1024" fetchpriority="high" alt="A smiling slice of cherry pie waves from a turquoise convertible on a desert highway.">
+<svg class="spark one"><use href="#star"/></svg><svg class="spark two"><use href="#star"/></svg><svg class="spark three"><use href="#star"/></svg><svg class="spark four"><use href="#star"/></svg>
+</div>
+</div></section>
+<div class="checks"></div>
+<section class="wrap collection" id="collection">
+<div class="toolbar">
+<h2><span id="heading">Explore the Pies</span><svg><use href="#rays"/></svg></h2>
+<div class="controls">
+<label class="search"><svg><use href="#search"/></svg><input id="query" type="search" aria-label="Search pies or states" placeholder="Search pies or states..."></label>
+<button class="filter" aria-controls="filters" aria-expanded="false"><svg><use href="#filter"/></svg>Filters</button>
+<div class="views"><button id="cards" title="Grid view" aria-label="Grid view" aria-pressed="true"><svg><use href="#grid"/></svg></button><button id="atlas" title="Map view" aria-label="Map view" aria-pressed="false"><svg><use href="#map"/></svg></button></div>
+</div></div>
+<div id="filters" hidden>
+<label>Pie type<select id="type"><option value="">All types</option></select></label>
+<label>Region<select id="region"><option value="">All regions</option></select></label>
+<label>Sort by<select id="sort"><option value="state">State A–Z</option><option value="pie">Pie A–Z</option><option value="time">Shortest time</option></select></label>
+<label><input type="checkbox" id="videos"> With video</label>
+<button class="clear">Reset</button></div>
+<div class="status" hidden><span id="result" role="status"></span><button class="clear">Clear filters</button></div>
+<div id="mapPanel" hidden></div>
+<div class="grid" id="list"></div>
+<div id="empty" hidden></div>
+</section>
+</main>
+<footer><div class="checks"></div><div class="wrap"><span>Pie Road Trip with Ayan Arora</span><a href="#about">About the project</a><a href="#home">Back to top ↑</a></div></footer>
+<dialog aria-labelledby="title"><button id="dismiss" aria-label="Close"><svg><use href="#close"/></svg></button><article></article></dialog>
+<noscript>Turn on JavaScript to explore the map and recipes.</noscript>
+</body></html>
